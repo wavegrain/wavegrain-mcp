@@ -49,6 +49,13 @@ More: [Wavegrain for Claude](https://wavegrain.com/mcp/claude).
 Your ChatGPT plan or workspace must allow custom MCP servers.
 More: [Wavegrain for ChatGPT](https://wavegrain.com/mcp/chatgpt).
 
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=wavegrain&config=%7B%22url%22%3A%22https%3A%2F%2Fwavegrain.com%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+1. Press Add to Kiro above, and let your browser open Kiro.
+2. Kiro adds the server `https://wavegrain.com/api/mcp`. Sign in to Wavegrain in the window that opens, then choose the permissions and the daily credit limit.
+
 ### Tools that use an access key
 
 Make a key in Wavegrain under Settings, AI agents, and give it only the permissions it needs.

@@ -2,9 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.wavegrain/mcp",
   "title": "Wavegrain",
-  "description": "Make, edit, schedule and export TikTok slideshows and Instagram carousels in your Wavegrain account.",
-  "version": "0.4.0",
+  "description": "Curated TikTok slideshows and Instagram carousels for your brand on autopilot",
+  "version": "0.4.1",
   "websiteUrl": "https://wavegrain.com/mcp",
+  "repository": {
+    "url": "https://github.com/wavegrain/wavegrain-mcp",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://wavegrain.com/brand/wavegrain/wavegrain-wave-icon-512.png",

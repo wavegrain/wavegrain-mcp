@@ -72,7 +72,7 @@ This is the main way.
 1. `list_brands` to find the brand. Ask the user if there is more than one and none is clearly meant.
 2. `get_brand_brief` once, and write in the brand's voice.
 3. `list_styles` for a look that fits, then `get_style` to see its sample and get its layouts and slots.
-4. `search_images` for a real photo for each slot that needs one.
+4. `search_images` for a real photo for each slot that needs one, or take them from the user's own collection (below).
 5. Tell the user the cost and wait for their yes.
 6. `create_tailored_slideshow` with the `brandId`, the `styleId`, a title, your words and photos in the style's layouts, two more hooks for slide 1, and `maxCredits`.
    It answers a sheet of all slides: look at it, and fix what is wrong with `edit_tailored_slideshow` before you show it.
@@ -86,6 +86,15 @@ This is the main way.
 4. Call `get_generation_status` with the `jobId` about every 20 seconds while the state is `writing` or `making_images`. It takes a few minutes.
    On `needs_images`, find a photo for each slide in `emptySlides` with `search_images` and put it on with `edit_slides`; both are free.
 5. `get_slideshow` to see the slides, then offer edits or export.
+
+### Use the user's own photos
+
+When the user names one of their collections, use its photos and no others.
+
+1. `list_collections` to find it. The brand brief also names the brand's collections with their ids.
+2. `list_collection_images` shows its photos on one numbered sheet. Pick by what you see, and pass the `libraryUrl` of a photo as the image of a slide.
+3. When Wavegrain writes the slideshow, give `generate_slideshow` the `collectionId` instead.
+   With `collectionOnly: true` it makes no AI image and uses only the user's collections. When only a few photos fit the topic, a photo can come twice; when too few fit, it makes nothing and charges nothing.
 
 ### Make one like a post the user links
 
@@ -104,6 +113,7 @@ For another post in the same look, show the cost again and wait for a new yes, t
 2. `plan_week` with the brand to find the free Calendar slots, and write a topic for each one.
 3. Show the user the plan, its `warnings` and the cost of all of it, and wait for their yes.
 4. Make each slideshow as above, then `schedule_slideshows` to put them in the slots.
+   You can start several `create_tailored_slideshow` calls together: two are made at a time and the others wait for their turn.
 5. Tell the user that nothing goes out until they approve it, and give them the `reviewUrl`.
 
 ### Edit and export
